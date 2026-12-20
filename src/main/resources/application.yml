@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: booking-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/booking}
+    username: ${DB_USER:booking}
+    password: ${DB_PASSWORD:booking}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  override-with-generic-response: false
+
+booking:
+  zone: America/Sao_Paulo
+  slot-step: PT15M
+  minimum-notice: PT1H
+  cancellation-notice: PT2H
+  jwt:
+    # Base64 of at least 32 random bytes. Required: there is no default on purpose.
+    secret: ${JWT_SECRET}
+    ttl: PT8H
+  bootstrap:
+    admin-email: ${ADMIN_EMAIL:}
+    admin-password: ${ADMIN_PASSWORD:}
